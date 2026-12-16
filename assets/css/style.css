@@ -207,3 +207,7 @@ html.gl-on .reg{visibility:hidden}                         /* وقتی سه‌ب
 .snd{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;font:600 13px Vazirmatn,Tahoma,sans-serif;padding:7px 14px;border:2px solid var(--k);border-radius:4px;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--y);cursor:pointer}
 .snd[aria-pressed="true"]{background:var(--y)}
 @media (max-width:860px){.shot{grid-template-columns:1fr;min-height:0}.shot.alt .stage{order:0}.snd{bottom:calc(64px + env(safe-area-inset-bottom))}}
+
+/* ===== نسخه ۵: صحنه سه‌بعدی در همه صفحات؛ در صفحه‌های داخلی ملایم‌تر تا متن خوانا بماند ===== */
+#gl:not([data-scene="index"]).on{opacity:.5}
+@media (max-width:760px){#gl:not([data-scene="index"]).on{opacity:.35}}

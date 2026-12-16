@@ -15,11 +15,13 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/analytics.js" defer></script><!-- گوگل ادز و رویدادها: فقط شناسه را در همین فایل عوض کنید -->
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/sound.js" defer></script><!-- صداهای نرم رابط؛ پیش‌فرض خاموش -->
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/immersive.js" defer></script><!-- صحنه سه‌بعدی و GSAP: روی همه صفحه‌ها، تنبل و فقط روی دستگاه توانا --><!-- صداهای نرم رابط؛ پیش‌فرض خاموش -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"زمان تحویل یک لوگو چقدر است؟","acceptedAnswer":{"@type":"Answer","text":"معمولاً بین سه تا هفت روز کاری، بسته به تعداد اصلاحات."}},{"@type":"Question","name":"فایل‌ها را در چه فرمتی تحویل می‌گیرم؟","acceptedAnswer":{"@type":"Answer","text":"فایل برداری و فایل آماده چاپ (PDF/CMYK) همراه نسخه مناسب فضای مجازی."}},{"@type":"Question","name":"کتاب پاره‌شده را هم می‌شود بازسازی کرد؟","acceptedAnswer":{"@type":"Answer","text":"بله. صفحات اسکن، مرتب و بازچیده می‌شوند و در صورت نیاز کتاب دوباره صحافی می‌شود."}},{"@type":"Question","name":"هزینه چگونه محاسبه می‌شود؟","acceptedAnswer":{"@type":"Answer","text":"بعد از دیدن نیاز شما قیمت دقیق اعلام می‌شود. فرم درخواست قیمت را پر کنید."}}]}</script><!-- سؤالات متداول برای نمایش ویژه در گوگل -->
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a><!-- دسترسی‌پذیری -->
+<canvas id="gl" data-scene="services" aria-hidden="true"></canvas><!-- بوم سه‌بعدی (three.js)؛ هر صفحه صحنه خودش را دارد -->
 <header class="top"><div class="wrap bar">
 <a class="logo" href="index.html" aria-label="همتا - خانه"><img class="mark" src="assets/img/logo-hamta.webp" width="353" height="360" alt="" fetchpriority="high"><span>همتا</span></a><!-- لوگوی اصلی: فایل assets/img/logo-hamta.webp -->
 <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="باز و بسته کردن منو"><span></span><span></span><span></span></button><!-- منوی همبرگری (فقط موبایل) -->
@@ -27,7 +29,7 @@
 </div></header>
 <main id="main">
 
-<section><div class="wrap"><h1 class="h1s">خدمات</h1><p class="sub">هر خدمت یک لینک مستقیم دارد و می‌تواند مقصد تبلیغات گوگل باشد.</p>
+<section><div class="wrap"><h1 class="h1s spec">خدمات</h1><p class="sub">هر خدمت یک لینک مستقیم دارد و می‌تواند مقصد تبلیغات گوگل باشد.</p>
 <article class="sv" id="logo-design"><h2>طراحی لوگو</h2><p>لوگوی شغلی ساده و ماندگار با نسخه رنگی و تک‌رنگ، در Photoshop و CorelDRAW.</p><p class="mute">تحویل: فایل برداری (CDR/AI/SVG) و PNG</p><a class="btn" href="contact.html?service=logo-design" data-track="quote_click">درخواست قیمت</a></article><article class="sv" id="banner"><h2>طراحی بنر و پلاکارد</h2><p>بنر تبلیغاتی و پلاکارد با اندازه، رنگ و رزولوشن درست برای چاپ بزرگ‌فرمت.</p><p class="mute">تحویل: PDF آماده چاپ</p><a class="btn" href="contact.html?service=banner" data-track="quote_click">درخواست قیمت</a></article><article class="sv" id="cards"><h2>کارت ویزیت و تبلیغات</h2><p>ست اداری، کارت ویزیت، پوستر، بروشور، ساک تبلیغاتی، جعبه و هولوگرام با طراحی اختصاصی.</p><p class="mute">تحویل: فایل چاپ با خط برش</p><a class="btn" href="contact.html?service=cards" data-track="quote_click">درخواست قیمت</a></article><article class="sv" id="litho"><h2>لیتوگرافی</h2><p>آماده‌سازی فایل، جداسازی رنگ و کنترل نهایی پیش از چاپ.</p><p class="mute">تحویل: فایل CMYK آماده</p><a class="btn" href="contact.html?service=litho" data-track="quote_click">درخواست قیمت</a></article><article class="sv" id="binding"><h2>صحافی و مرمت کتاب</h2><p>صفحه‌آرایی و طراحی جلد کتاب و مجله، چیدمان دوباره صفحات کتاب‌های قدیمی و پاره، مرمت و صحافی.</p><p class="mute">تحویل: کتاب صحافی‌شده یا فایل بازسازی‌شده</p><a class="btn" href="contact.html?service=binding" data-track="quote_click">درخواست قیمت</a></article></div></section>
 <section><div class="wrap"><h2>سؤالات متداول</h2><details><summary>زمان تحویل یک لوگو چقدر است؟</summary><p>معمولاً بین سه تا هفت روز کاری، بسته به تعداد اصلاحات.</p></details><details><summary>فایل‌ها را در چه فرمتی تحویل می‌گیرم؟</summary><p>فایل برداری و فایل آماده چاپ (PDF/CMYK) همراه نسخه مناسب فضای مجازی.</p></details><details><summary>کتاب پاره‌شده را هم می‌شود بازسازی کرد؟</summary><p>بله. صفحات اسکن، مرتب و بازچیده می‌شوند و در صورت نیاز کتاب دوباره صحافی می‌شود.</p></details><details><summary>هزینه چگونه محاسبه می‌شود؟</summary><p>بعد از دیدن نیاز شما قیمت دقیق اعلام می‌شود. فرم درخواست قیمت را پر کنید.</p></details></div></section></main>
 <footer><div class="wrap foot">

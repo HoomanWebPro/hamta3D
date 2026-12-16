@@ -15,12 +15,13 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/analytics.js" defer></script><!-- گوگل ادز و رویدادها: فقط شناسه را در همین فایل عوض کنید -->
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/sound.js" defer></script><!-- صداهای نرم رابط؛ پیش‌فرض خاموش -->
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/immersive.js" defer></script><!-- صحنه سه‌بعدی و GSAP: روی همه صفحه‌ها، تنبل و فقط روی دستگاه توانا --><!-- صداهای نرم رابط؛ پیش‌فرض خاموش -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"همتا","url":"https://example.ir/","telephone":"+989120000000","description":"طراحی لوگو، بنر، پلاکارد، کارت ویزیت، لیتوگرافی و صحافی و مرمت کتاب","logo":"https://example.ir/assets/img/logo-hamta.webp","image":"https://example.ir/assets/img/og-image.jpg","founder":{"@type":"Person","name":"کژال عزیزی"},"areaServed":"IR","priceRange":"$$"}</script><!-- داده ساختاریافته برای گوگل -->
-<script src="assets/js/immersive.js" defer></script><!-- صحنه سه‌بعدی و GSAP؛ فقط صفحه اصلی -->
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a><!-- دسترسی‌پذیری -->
+<canvas id="gl" data-scene="index" aria-hidden="true"></canvas><!-- بوم سه‌بعدی (three.js)؛ هر صفحه صحنه خودش را دارد -->
 <header class="top"><div class="wrap bar">
 <a class="logo" href="index.html" aria-label="همتا - خانه"><img class="mark" src="assets/img/logo-hamta.webp" width="353" height="360" alt="" fetchpriority="high"><span>همتا</span></a><!-- لوگوی اصلی: فایل assets/img/logo-hamta.webp -->
 <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="باز و بسته کردن منو"><span></span><span></span><span></span></button><!-- منوی همبرگری (فقط موبایل) -->
@@ -28,7 +29,6 @@
 </div></header>
 <main id="main">
 
-<canvas id="gl" aria-hidden="true"></canvas><!-- بوم سه‌بعدی (three.js) -->
 <section class="hero"><div class="wrap hg"><!-- قهرمان صفحه: تیتر + دایره‌های رنگی چاپ -->
 <div><h1>از طرح اول تا کتاب صحافی‌شده، همه‌چیز زیر یک سقف</h1>
 <p class="lead">طراحی لوگو و بنر، صفحه‌آرایی خلاقانه، لیتوگرافی دقیق و مرمت و صحافی کتاب. فایل شما آماده چاپ تحویل می‌شود، نه فقط قشنگ روی مانیتور.</p>

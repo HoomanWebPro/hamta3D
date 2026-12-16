@@ -18,11 +18,17 @@
         gsap.to(f, { rotateY: 22, scale: .9, y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: p, start: 'center 40%', end: 'bottom 5%', scrub: .6 } });
         gsap.from(c, { y: 60, opacity: 0, scrollTrigger: { trigger: p, start: 'top 70%', end: 'top 35%', scrub: .6 } });
       });
+      gsap.utils.toArray('.ba,.ph,#qf,.grid').forEach(function (el) {         // بلوک‌های بزرگ سایر صفحات: خم شدن سه‌بعدی با اسکرول
+        gsap.fromTo(el, { rotateX: 7, y: 36, transformPerspective: 900 }, { rotateX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 55%', scrub: .6 } });
+      });
       if (weak || !webgl()) return;                                         // دستگاه ضعیف: بدون WebGL
       return import('../vendor/three.module.min.js').then(scene);
     }).catch(function () {});
   function scene(T) {
     var cv = document.getElementById('gl'); if (!cv) return;
+    var sceneName = cv.dataset.scene || 'index';                           // نام صفحه: هر صفحه جسم، کلمه و رنگ مخصوص خودش را دارد
+    var HB = { index: .92, portfolio: .55, services: .12, about: .75, contact: .35 }[sceneName] || .92;   // رنگ پایه طیف
+    var WORDS = { index: ['همتا', 'طراحی', 'لیتوگرافی', 'صحافی'], portfolio: ['نمونه\u200cکار', 'لوگو', 'بنر', 'کارت ویزیت'], services: ['خدمات', 'طراحی', 'چاپ', 'صحافی'], about: ['درباره من', 'تجربه', 'هنر', 'دقت'], contact: ['تماس', 'سفارش', 'قیمت', 'همتا'] }[sceneName] || ['همتا', 'طراحی', 'لیتوگرافی', 'صحافی'];
     var mob = innerWidth < 760, sx = mob ? 0 : -3.3, sy = mob ? -2.4 : 0, k = mob ? .55 : 1;
     var r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: !mob, powerPreference: 'high-performance' });
     r.setPixelRatio(Math.min(devicePixelRatio, mob ? 1.25 : 1.75)); r.setSize(innerWidth, innerHeight, false);
@@ -30,7 +36,18 @@
     sc.add(new T.HemisphereLight(0xffffff, 0x6a5acd, 1.1)); var dl = new T.DirectionalLight(0xffffff, 1.6); dl.position.set(4, 6, 5); sc.add(dl);
     var g = new T.Group(); sc.add(g), hue = { h: 0 };                       // گروه اصلی که همیشه جلوی دوربین می‌ماند
     var mat = new T.MeshPhysicalMaterial({ color: 0xff2d95, metalness: .25, roughness: .18, iridescence: 1, clearcoat: 1 });
-    var knot = new T.Mesh(new T.TorusKnotGeometry(1.2 * (mob ? .7 : 1), .36 * (mob ? .7 : 1), mob ? 120 : 220, mob ? 16 : 28), mat); knot.position.set(sx, sy - .8, 0); g.add(knot);
+    function mk() {                                                         // جسم اصلی هر صفحه
+      var s = mob ? .7 : 1;
+      switch (sceneName) {
+        case 'portfolio': return new T.IcosahedronGeometry(1.5 * s, 1);
+        case 'services': return new T.TorusGeometry(1.4 * s, .32 * s, 24, mob ? 60 : 100);
+        case 'about': return new T.OctahedronGeometry(1.6 * s, 0);
+        case 'contact': return new T.DodecahedronGeometry(1.5 * s, 0);
+        default: return new T.TorusKnotGeometry(1.2 * s, .36 * s, mob ? 120 : 220, mob ? 16 : 28);
+      }
+    }
+    mat.flatShading = sceneName === 'portfolio' || sceneName === 'about' || sceneName === 'contact';   // وجه‌های تیز برای شکل‌های هندسی
+    var knot = new T.Mesh(mk(), mat); knot.position.set(sx, sy - .8, 0); g.add(knot);
     var orbs = [0x00aeef, 0xec008c, 0xfff200, 0x231f20].map(function (c) { var m = new T.Mesh(new T.SphereGeometry(.4 * k, 32, 32), new T.MeshStandardMaterial({ color: c, roughness: .35 })); g.add(m); return m; }); // چهار رنگ CMYK به‌صورت کره
     var tl = new T.TextureLoader(), cards = ['logo-hamta.webp', 'works/ara-plast-arezoo-logo.webp', 'works/raya-atis-aria-logo.webp'].map(function (f, i) { // کارت‌های سه‌بعدی نمونه‌کار
       var m, t = tl.load('assets/img/' + f, function (tx) { m.scale.x = (tx.image.width / tx.image.height) / (2.6 / 1.7); });
@@ -47,8 +64,8 @@
         for (var i = 0; i < 7; i++) { var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .3, color: i ? 0x2a2540 : 0xffffff })); m.position.z = -i * .045; grp.add(m); }
         return grp; });
     }
-    label('همتا', 330, 6, 3).then(function (t) { t.position.set(sx, sy + 1.9, -1.5); t.scale.setScalar(mob ? .5 : .8); g.add(t); window.__t = t; });
-    [['طراحی', 2.6, -2.8, -6], ['لیتوگرافی', -2.8, 1.8, -10], ['صحافی', 2.6, -1.6, -14]].forEach(function (a) {
+    label(WORDS[0], WORDS[0].length > 4 ? 200 : 330, 6, 3).then(function (t) { t.position.set(sx, sy + 1.9, -1.5); t.scale.setScalar(mob ? .5 : .8); g.add(t); window.__t = t; });
+    [[WORDS[1], 2.6, -2.8, -6], [WORDS[2], -2.8, 1.8, -10], [WORDS[3], 2.6, -1.6, -14]].forEach(function (a) {
       label(a[0], 200, 3.6, 0.9 * 1.8).then(function (t) { t.position.set(a[1] * (mob ? .4 : 1), a[2], a[3]); t.scale.setScalar(k); sc.add(t); }); });
     var n = mob ? 150 : 400, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), cc = new T.Color();   // ذرات طیفی
     for (var i = 0; i < n; i++) { pos.set([(Math.random() - .5) * 24, (Math.random() - .5) * 14, -Math.random() * 30 + 4], i * 3); cc.setHSL(Math.random(), .9, .6); col.set([cc.r, cc.g, cc.b], i * 3); }
@@ -67,7 +84,7 @@
       orbs.forEach(function (o, i) { var a = t * .6 + i * Math.PI / 2; o.position.set(knot.position.x + Math.cos(a) * 2.2 * k, knot.position.y + Math.sin(a) * 1.3 * k, Math.sin(a) * 1.4); });
       cards.forEach(function (c, i) { c.rotation.y += Math.sin(t + i) * .0015; });
       cam.rotation.y = -mx * .12; cam.rotation.x = -my * .08;
-      mat.color.setHSL((.92 + hue.h) % 1, .85, .55); r.render(sc, cam);
+      mat.color.setHSL((HB + hue.h) % 1, .85, .55); r.render(sc, cam);
       if (first) { first = false; cv.classList.add('on'); document.documentElement.classList.add('gl-on'); }
     });
   }

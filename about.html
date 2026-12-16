@@ -15,10 +15,12 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/analytics.js" defer></script><!-- گوگل ادز و رویدادها: فقط شناسه را در همین فایل عوض کنید -->
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/sound.js" defer></script><!-- صداهای نرم رابط؛ پیش‌فرض خاموش -->
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/immersive.js" defer></script><!-- صحنه سه‌بعدی و GSAP: روی همه صفحه‌ها، تنبل و فقط روی دستگاه توانا --><!-- صداهای نرم رابط؛ پیش‌فرض خاموش -->
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a><!-- دسترسی‌پذیری -->
+<canvas id="gl" data-scene="about" aria-hidden="true"></canvas><!-- بوم سه‌بعدی (three.js)؛ هر صفحه صحنه خودش را دارد -->
 <header class="top"><div class="wrap bar">
 <a class="logo" href="index.html" aria-label="همتا - خانه"><img class="mark" src="assets/img/logo-hamta.webp" width="353" height="360" alt="" fetchpriority="high"><span>همتا</span></a><!-- لوگوی اصلی: فایل assets/img/logo-hamta.webp -->
 <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="باز و بسته کردن منو"><span></span><span></span><span></span></button><!-- منوی همبرگری (فقط موبایل) -->
@@ -26,7 +28,7 @@
 </div></header>
 <main id="main">
 
-<section><div class="wrap two"><div><p class="mute">به نام خالق زیبایی گل</p><h1 class="h1s">درباره من</h1><!-- رزومه صاحب سایت -->
+<section><div class="wrap two"><div><p class="mute">به نام خالق زیبایی گل</p><h1 class="h1s spec">درباره من</h1><!-- رزومه صاحب سایت -->
 <p>من کژال عزیزی هستم. از سال ۱۳۸۰ به‌صورت غیررسمی و از سال ۱۳۸۲ به‌صورت رسمی وارد عرصه چاپ و تبلیغات شدم و به‌طور تخصصی در گرافیک و لیتوگرافی فعالیت می‌کنم.</p>
 <p>گواهینامه رسمی لیتوگرافی (عملیات پیش از چاپ) را به‌عنوان اولین بانوی لیتوگراف در غرب کشور از لیتوگرافی رامتین تهران دریافت کرده‌ام.</p>
 <ol class="tl"><li><b>۱۳۸۰</b>ورود غیررسمی به عرصه چاپ و تبلیغات</li><li><b>۱۳۸۲</b>شروع فعالیت رسمی</li><li><b>گواهینامه رسمی لیتوگرافی</b>لیتوگرافی رامتین تهران</li><li><b>عضو صندوق هنر کشوری</b>و دارای چندین لوح تقدیر</li><li><b>لوح‌های تقدیر استانی</b>جشنواره‌های صنعت چاپ استان کردستان، در زمینه لیتوگرافی و گرافیک</li></ol>

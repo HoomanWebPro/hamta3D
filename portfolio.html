@@ -15,10 +15,12 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/analytics.js" defer></script><!-- گوگل ادز و رویدادها: فقط شناسه را در همین فایل عوض کنید -->
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/sound.js" defer></script><!-- صداهای نرم رابط؛ پیش‌فرض خاموش -->
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/immersive.js" defer></script><!-- صحنه سه‌بعدی و GSAP: روی همه صفحه‌ها، تنبل و فقط روی دستگاه توانا --><!-- صداهای نرم رابط؛ پیش‌فرض خاموش -->
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a><!-- دسترسی‌پذیری -->
+<canvas id="gl" data-scene="portfolio" aria-hidden="true"></canvas><!-- بوم سه‌بعدی (three.js)؛ هر صفحه صحنه خودش را دارد -->
 <header class="top"><div class="wrap bar">
 <a class="logo" href="index.html" aria-label="همتا - خانه"><img class="mark" src="assets/img/logo-hamta.webp" width="353" height="360" alt="" fetchpriority="high"><span>همتا</span></a><!-- لوگوی اصلی: فایل assets/img/logo-hamta.webp -->
 <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="باز و بسته کردن منو"><span></span><span></span><span></span></button><!-- منوی همبرگری (فقط موبایل) -->
@@ -26,7 +28,7 @@
 </div></header>
 <main id="main">
 
-<section><div class="wrap"><h1 class="h1s">نمونه‌کارها</h1><p class="sub">با دکمه‌های زیر کارها را بر اساس دسته ببینید.</p>
+<section><div class="wrap"><h1 class="h1s spec">نمونه‌کارها</h1><p class="sub">با دکمه‌های زیر کارها را بر اساس دسته ببینید.</p>
 <div class="filters" role="group" aria-label="دسته‌بندی نمونه‌کارها"><!-- فیلتر دسته‌ها: با data-f مشخص می‌شود -->
 <button aria-pressed="true" data-f="all">همه</button><button aria-pressed="false" data-f="logo">لوگو</button><button aria-pressed="false" data-f="banner">بنر و پلاکارد</button><button aria-pressed="false" data-f="card">کارت ویزیت</button><button aria-pressed="false" data-f="book">کتاب و صحافی</button></div>
 <div class="grid"><button class="work" data-cat="logo" data-t="لوگوی آرا پلاست آرزو" data-d="طراحی لوگوی محصولات شرکت آرا پلاست آرزو با تایپوگرافی فارسی و لاتین و روبان قرمز و آبی." data-img="assets/img/works/ara-plast-arezoo-logo.webp"><div class="art" style="background:#ffffff"><img src="assets/img/works/ara-plast-arezoo-logo.webp" width="697" height="463" alt="لوگوی آرا پلاست آرزو" loading="lazy" decoding="async"></div><span class="cap"><strong>لوگوی آرا پلاست آرزو</strong><small>لوگو</small></span></button><button class="work" data-cat="logo" data-t="لوگوی رایا (آتیس آریا)" data-d="طراحی لوگوی برند رایا با فرم بیضی، برگ سبز و خط‌نویس دست‌نویس." data-img="assets/img/works/raya-atis-aria-logo.webp"><div class="art" style="background:#221f58"><img src="assets/img/works/raya-atis-aria-logo.webp" width="293" height="180" alt="لوگوی رایا (آتیس آریا)" loading="lazy" decoding="async"></div><span class="cap"><strong>لوگوی رایا (آتیس آریا)</strong><small>لوگو</small></span></button><button class="work" data-cat="banner" data-t="بنر تبلیغاتی" data-d="بنر بزرگ‌فرمت با رنگ‌های چاپی کنترل‌شده و رزولوشن درست."><div class="art a-banner"></div><span class="cap"><strong>بنر تبلیغاتی</strong><small>بنر و پلاکارد</small></span></button><button class="work" data-cat="book" data-t="مرمت و صحافی کتاب قدیمی" data-d="چیدمان دوباره صفحات پاره‌شده، مرمت و صحافی جلد سخت."><div class="art a-book"></div><span class="cap"><strong>مرمت و صحافی کتاب قدیمی</strong><small>کتاب و صحافی</small></span></button><button class="work" data-cat="card" data-t="کارت ویزیت تبلیغاتی" data-d="کارت ویزیت دورو با لیتوگرافی دقیق و برش استاندارد."><div class="art a-card"></div><span class="cap"><strong>کارت ویزیت تبلیغاتی</strong><small>کارت ویزیت</small></span></button><button class="work" data-cat="banner" data-t="پلاکارد همایش" data-d="پلاکارد همایش با خوانایی بالا از فاصله دور."><div class="art a-banner2"></div><span class="cap"><strong>پلاکارد همایش</strong><small>بنر و پلاکارد</small></span></button><button class="work" data-cat="book" data-t="کتاب چسب‌گرم" data-d="صفحه‌آرایی، لیتوگرافی و صحافی چسب‌گرم."><div class="art a-book"></div><span class="cap"><strong>کتاب چسب‌گرم</strong><small>کتاب و صحافی</small></span></button><button class="work" data-cat="card" data-t="کارت ویزیت فلزی‌نما" data-d="طراحی کارت با ترکیب رنگ‌های خالص چاپی."><div class="art a-card2"></div><span class="cap"><strong>کارت ویزیت فلزی‌نما</strong><small>کارت ویزیت</small></span></button></div><p class="note">دو کار اول نمونه‌کار واقعی‌اند و بقیه طرح‌های جایگزین‌اند که با عکس واقعی عوض می‌شوند.</p></div></section>
