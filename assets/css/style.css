@@ -1,0 +1,209 @@
+/* ===== فونت‌ها: فایل‌های محلی (سریع‌تر از گوگل‌فونت) ===== */
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:400;src:url(../fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:400;src:url(../fonts/vazirmatn-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:600;src:url(../fonts/vazirmatn-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:600;src:url(../fonts/vazirmatn-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF;font-display:swap}
+/* ===== رنگ‌ها: فیروزه‌ای/سرخابی/زرد = رنگ‌های اصلی چاپ (CMY). برای تغییر هویت فقط همین‌جا را عوض کنید ===== */
+:root{--paper:#f5f6f3;--ink:#16191d;--mute:#5b626b;--line:#d9dcd6;--card:#fff;--c:#00aeef;--m:#ec008c;--y:#fff200;--k:#231f20;--blend:multiply}
+/* ===== پایه ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 Vazirmatn,Tahoma,sans-serif;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Lalezar,Vazirmatn,Tahoma,sans-serif;font-weight:400;line-height:1.35;margin:0}
+a{color:inherit}img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+.skip{position:absolute;top:-60px;right:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:99}.skip:focus{top:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}.h1s{font-size:clamp(34px,6vw,52px);margin-bottom:6px}.h3s{font-size:24px;margin:22px 0 8px}
+.sub,.mute{color:var(--mute)}.sub{margin:0 0 28px}
+/* ===== دکمه‌ها ===== */
+.btn{display:inline-block;padding:11px 24px;border-radius:6px;text-decoration:none;font:600 16px Vazirmatn,Tahoma,sans-serif;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:transform .2s}
+.btn.main{background:var(--ink);color:var(--paper)}.btn:hover{transform:translateY(-2px)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+/* ===== هدر و منو (دسکتاپ: افقی) ===== */
+.top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:24px Lalezar,Tahoma,sans-serif;text-decoration:none}
+nav{display:flex;align-items:center;gap:22px}nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+nav li a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+nav li a:hover,nav li a[aria-current]{color:var(--ink);border-bottom-color:var(--m)}
+.burger{display:none}
+/* ===== صفحه اصلی: دایره‌های رجیستر چاپ ===== */
+.hero{border-top:0;padding:40px 0 64px}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,64px)}.lead{color:var(--mute);max-width:46ch;margin:16px 0 28px}
+.reg{position:relative;aspect-ratio:1;max-width:380px;width:100%;margin:0 auto}
+.reg i{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;mix-blend-mode:var(--blend);opacity:.92}
+.reg .c{background:var(--c);top:4%;right:2%;animation:c 1.6s cubic-bezier(.3,.7,.2,1) both}
+.reg .m{background:var(--m);top:4%;left:2%;animation:m 1.6s cubic-bezier(.3,.7,.2,1) both}
+.reg .y{background:var(--y);bottom:2%;left:19%;animation:y 1.6s cubic-bezier(.3,.7,.2,1) both}
+@keyframes c{from{transform:translate(-70px,-50px)}}@keyframes m{from{transform:translate(70px,-50px)}}@keyframes y{from{transform:translateY(80px)}}
+.reg b{position:absolute;inset:0;pointer-events:none}.reg b::before,.reg b::after{content:"";position:absolute;background:var(--ink);opacity:.5}
+.reg b::before{left:50%;top:-4%;width:1px;height:108%}.reg b::after{top:50%;left:-4%;height:1px;width:108%}
+/* ===== کارت خدمات، گالری، مراحل، نظرات ===== */
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.svc{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:20px}
+.svc:nth-child(2n){border-top-color:var(--m)}.svc:nth-child(3n){border-top-color:var(--y)}.svc:nth-child(4n){border-top-color:var(--ink)}
+.svc h3{font-size:22px}.svc p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font:14px Vazirmatn,Tahoma,sans-serif;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.work{display:block;width:100%;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;text-align:right;font:inherit;color:inherit}
+.work[hidden]{display:none}.work:hover .art{transform:scale(1.03)}.art{height:170px;position:relative;overflow:hidden;transition:transform .3s}
+.cap{display:block;padding:12px 14px}.cap strong{display:block}.cap small{color:var(--mute);font-size:13px}
+/* طرح‌های جایگزین کارها (با عکس واقعی عوض شود: <img> داخل .art بگذارید) */
+.a-logo{background:#eef1ee}.a-logo::before{content:"";position:absolute;inset:30px 40%;background:var(--m);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.a-logo::after{content:"";position:absolute;inset:60px 30% 40px 52%;background:var(--c);mix-blend-mode:multiply;border-radius:50%}
+.a-logo2{background:var(--y)}.a-logo2::before{content:"";position:absolute;inset:40px 35%;border:10px solid var(--ink);border-radius:50%}
+.a-banner{background:linear-gradient(100deg,var(--c),var(--m))}.a-banner::after{content:"";position:absolute;inset:50px 20px;border:3px solid #fff;border-radius:4px}
+.a-banner2{background:var(--ink)}.a-banner2::after{content:"";position:absolute;inset:40px 24px;background:repeating-linear-gradient(var(--y) 0 8px,transparent 8px 22px)}
+.a-book{background:#e9e4d6}.a-book::before{content:"";position:absolute;inset:20px 60px;background:var(--ink);border-radius:2px 8px 8px 2px;box-shadow:inset 14px 0 0 var(--y)}
+.a-card{background:#dfe6e2}.a-card::before{content:"";position:absolute;inset:36px 34px;background:#fff;box-shadow:6px 6px 0 var(--m);border-top:8px solid var(--c)}
+.a-card2{background:var(--m)}.a-card2::before{content:"";position:absolute;inset:36px 34px;background:var(--ink);box-shadow:-6px 6px 0 var(--y)}
+.more{margin-top:20px}.note{margin-top:18px;font-size:13px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:6px 14px 6px 0;border-right:2px solid var(--ink);margin-bottom:10px}
+.steps li::before{content:counter(s);font:26px Lalezar,sans-serif;color:var(--m);display:block}.steps small{display:block;color:var(--mute)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+blockquote{margin:0;padding:18px 20px;background:var(--card);border-right:5px solid var(--m);border-radius:6px}blockquote cite{display:block;margin-top:8px;font-size:13px;color:var(--mute);font-style:normal}
+.cta{text-align:center}
+/* ===== قبل و بعد (مرمت کتاب) ===== */
+.ba{position:relative;max-width:560px;aspect-ratio:4/3;margin:0 auto;border-radius:10px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y}
+.pg{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 22px,rgba(22,25,29,.55) 22px 24px) 12% 14%/76% 72% no-repeat,#f7f2e4}
+.pg.before{background:repeating-linear-gradient(transparent 0 22px,rgba(60,40,20,.5) 22px 24px) 12% 14%/76% 72% no-repeat,radial-gradient(circle at 30% 70%,rgba(120,80,30,.55),transparent 35%),radial-gradient(circle at 80% 20%,rgba(120,80,30,.45),transparent 30%),linear-gradient(115deg,transparent 48%,rgba(0,0,0,.35) 49% 50%,transparent 51%),#cdbf9e;clip-path:inset(0 0 0 calc(100% - var(--p)))}
+.ln{position:absolute;top:0;bottom:0;width:3px;background:var(--m);left:calc(100% - var(--p))}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+/* ===== خدمات، درباره، تماس ===== */
+.sv{padding:22px 0;border-bottom:1px solid var(--line)}.sv h2{font-size:28px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.tags li{border:1px solid var(--ink);border-radius:999px;padding:2px 14px;font-size:14px}
+.ph{display:grid;place-items:center;text-align:center;min-height:300px;border:2px dashed var(--line);border-radius:10px;color:var(--mute);background:var(--card)}.ph.map{min-height:180px;margin-top:20px}
+.field{display:block;margin-bottom:12px}.field input,.field select,.field textarea{width:100%;font:inherit;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.hp{position:absolute;left:-9999px}.msg{margin-top:10px;font-weight:600}
+/* ===== فوتر و نوار تماس سریع ===== */
+footer{border-top:1px solid var(--line);padding:32px 0 16px;color:var(--mute);font-size:14px}.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.fl{font:24px Lalezar,sans-serif;color:var(--ink)}.enamad{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:8px;min-height:90px;font-size:13px}
+.copy{text-align:center;margin:20px 0 0}.fab{display:none}
+dialog{border:0;border-radius:12px;background:var(--card);color:var(--ink);max-width:420px;width:90%;padding:24px}dialog::backdrop{background:rgba(0,0,0,.55)}
+/* ===== موبایل و تبلت: منوی همبرگری ===== */
+@media (max-width:860px){
+.burger{display:grid;gap:5px;place-content:center;width:44px;height:44px;background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded="true"] span:nth-child(2){opacity:0}.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+nav{position:fixed;inset:calc(69px + env(safe-area-inset-top)) 0 0 0;background:var(--paper);flex-direction:column;align-items:stretch;justify-content:flex-start;padding:24px 20px;gap:20px;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility .3s}
+nav.open{transform:none;visibility:visible}nav ul{flex-direction:column;gap:6px}nav li a{display:block;font-size:20px;padding:12px 0;border-bottom:1px solid var(--line)}nav .btn{text-align:center}
+body.lock{overflow:hidden}
+.hg,.two{grid-template-columns:1fr}.reg{max-width:260px}
+.fab{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:40;padding-bottom:env(safe-area-inset-bottom);background:var(--ink)}
+.fab a{flex:1;text-align:center;padding:12px;color:var(--paper);text-decoration:none;font-weight:600}.fab a+a{border-right:1px solid var(--mute)}
+footer{padding-bottom:70px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== نسخه ۲: هویت گرافیکی چاپ (CMYK) ===== */
+/* پس‌زمینه: لکه‌های رنگی نرم در نقاط مختلف، تکرارشونده هر ۱۸۰۰ پیکسل (سبک و سریع) */
+body{background:radial-gradient(520px 420px at 6% 5%,rgba(0,174,239,.20),transparent 70%),radial-gradient(460px 380px at 97% 14%,rgba(236,0,140,.15),transparent 70%),radial-gradient(500px 400px at 90% 48%,rgba(255,242,0,.30),transparent 70%),radial-gradient(520px 420px at 3% 64%,rgba(236,0,140,.12),transparent 70%),radial-gradient(480px 400px at 55% 96%,rgba(0,174,239,.16),transparent 70%),var(--paper);background-size:100% 1800px;background-repeat:repeat-y}
+/* نوار رنگ چاپ بالای هدر و بالای فوتر */
+.top::before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--c) 25%,var(--m) 0 50%,var(--y) 0 75%,var(--k) 0)}
+footer::before{content:"";display:block;height:10px;margin:-32px 0 28px;background:linear-gradient(90deg,var(--c) 14.28%,var(--m) 0 28.56%,var(--y) 0 42.84%,var(--k) 0 57.12%,#ed1c24 0 71.4%,#00a651 0 85.68%,#2e3192 0)}
+/* زیرخط CMYK برای تیترها */
+h2::after{content:"";display:block;width:88px;height:6px;margin:8px 0 14px;background:linear-gradient(90deg,var(--c) 25%,var(--m) 0 50%,var(--y) 0 75%,var(--k) 0)}.cta h2::after{margin-inline:auto}
+/* لکه‌های ارگانیک و نقطه‌های هافتون در هر بخش (رنگ‌ها یکی‌درمیان می‌چرخند) */
+section{position:relative;isolation:isolate}
+section::before{content:"";position:absolute;z-index:-1;width:min(46vw,380px);aspect-ratio:1;top:8%;right:-90px;background:var(--c);opacity:.16;mix-blend-mode:multiply;border-radius:58% 42% 61% 39%/47% 55% 45% 53%}
+section::after{content:"";position:absolute;z-index:-1;width:min(34vw,190px);aspect-ratio:1;bottom:5%;left:4%;background:radial-gradient(circle,var(--m) 30%,transparent 33%) 0 0/12px 12px;opacity:.4;-webkit-mask-image:radial-gradient(circle,#000 25%,transparent 70%);mask-image:radial-gradient(circle,#000 25%,transparent 70%)}
+section:nth-of-type(4n+2)::before{right:auto;left:-110px;background:var(--m);opacity:.13}section:nth-of-type(4n+2)::after{left:auto;right:4%;background-image:radial-gradient(circle,var(--c) 30%,transparent 33%)}
+section:nth-of-type(4n+3)::before{background:var(--y);opacity:.4;top:20%}section:nth-of-type(4n+3)::after{background-image:radial-gradient(circle,var(--k) 28%,transparent 31%);opacity:.22}
+section:nth-of-type(4n+4)::before{right:auto;left:-60px;background:var(--k);opacity:.06}
+/* تیتر اول: افکت عدم‌انطباق رنگ در چاپ (misregistration) */
+.hero h1{text-shadow:-3px 2px 0 rgba(0,174,239,.55),3px -2px 0 rgba(236,0,140,.45)}
+/* چهار دایره CMYK؛ محل هم‌پوشانی رنگ ترکیبی می‌سازد، مشکی به‌صورت هافتون */
+.reg i{width:58%;opacity:.95}
+.reg .c{top:4%;right:6%;bottom:auto;left:auto}.reg .m{top:4%;left:6%;right:auto;bottom:auto}
+.reg .y{bottom:4%;left:6%;top:auto;right:auto}
+.reg .k{bottom:4%;right:6%;top:auto;left:auto;background:radial-gradient(circle,var(--k) 38%,transparent 41%) 0 0/9px 9px;opacity:1;animation:k 1.6s cubic-bezier(.3,.7,.2,1) both}
+@keyframes k{from{transform:translate(70px,70px)}}
+/* کارت‌ها و دکمه‌ها: لبه‌های تیز با سایه رنگی سخت، شبیه چاپ افست */
+.svc,.work,blockquote,details{border:2px solid var(--k);border-radius:4px;box-shadow:5px 5px 0 var(--sc,var(--c));transition:transform .2s,box-shadow .2s}
+.svc:nth-child(4n+2),.work:nth-child(4n+2){--sc:var(--m)}.svc:nth-child(4n+3),.work:nth-child(4n+3){--sc:var(--y)}.svc:nth-child(4n+4),.work:nth-child(4n+4){--sc:var(--k)}
+.svc{border-top-width:2px}.svc:hover,.work:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--sc,var(--c))}
+blockquote{border-right-width:2px;--sc:var(--m)}details{--sc:var(--y)}
+.btn{border-radius:4px;border-color:var(--k)}.btn.main{background:var(--k);box-shadow:4px 4px 0 var(--m)}.btn:hover{transform:translate(-2px,-2px)}
+.filters button{border:2px solid var(--k);border-radius:4px}.filters button[aria-pressed="true"]{background:var(--m);border-color:var(--k);color:#fff}
+.ba,.ph,.enamad,dialog{border-radius:4px}.ba{border:2px solid var(--k);box-shadow:6px 6px 0 var(--y)}
+
+/* ===== لوگوی همتا: multiply باعث می‌شود زمینه سفید JPG نامرئی شود ===== */
+.logo .mark{height:46px;width:auto;mix-blend-mode:multiply}.logo{font-size:28px}
+.foot .mark{display:block;height:84px;width:auto;mix-blend-mode:multiply;margin-bottom:6px}
+.art img{display:block;width:100%;height:100%;object-fit:contain}
+#di{display:block;width:100%;height:auto;margin-bottom:12px;border-radius:4px}#di[hidden]{display:none}
+/* خط زمانی رزومه */
+.tl{list-style:none;margin:22px 0;padding:0;border-right:3px solid var(--k)}
+.tl li{position:relative;padding:0 20px 14px 0;color:var(--mute)}.tl li::before{content:"";position:absolute;right:-11px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--c);border:2px solid var(--k)}
+.tl li:nth-child(4n+2)::before{background:var(--m)}.tl li:nth-child(4n+3)::before{background:var(--y)}.tl li:nth-child(4n+4)::before{background:var(--k)}
+.tl b{display:block;font:20px Lalezar,sans-serif;color:var(--ink)}
+
+/* ===== اصلاح سرریز افقی در موبایل =====
+   علت: لکه‌های تزئینی (section::before) با فاصله منفی از لبه صفحه بیرون می‌زدند و عرض صفحه را بیشتر از صفحه نمایش می‌کردند.
+   راه‌حل: بریدن هر چیزی که از عرض صفحه بیرون می‌زند (overflow-x:clip)، بدون ایجاد اسکرول داخلی */
+main,footer,section{overflow-x:clip}
+@supports not (overflow-x:clip){main,footer,section{overflow:hidden}}
+html,body{max-width:100%}
+body{overflow-wrap:break-word}                       /* شکستن کلمه‌های خیلی بلند */
+footer a,.foot p{overflow-wrap:anywhere}             /* لینک‌های بلند مثل آدرس اینستاگرام */
+.hg>*,.two>*,.foot>*{min-width:0}                    /* جلوگیری از بیرون‌زدن آیتم‌های گرید */
+img,svg,video{max-width:100%}
+.btn{max-width:100%}
+@media (max-width:860px){
+/* منوی بسته دیگر به بیرون از صفحه نمی‌رود (قبلاً translateX بود)؛ فقط محو می‌شود */
+nav{transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s,opacity .25s,visibility .25s}
+nav.open{transform:none;opacity:1;visibility:visible;pointer-events:auto}
+}
+
+/* ===== نسخه ۳: گرافیک قوی‌تر (فقط CSS و transform؛ بدون تصویر و کتابخانه، پس سرعت پایین نمی‌آید) ===== */
+/* ورود تیتر و دکمه‌های صفحه اصلی با تأخیر پله‌ای */
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.hero h1{animation:up .8s both}.hero .lead{animation:up .8s .15s both}.hero .btns{animation:up .8s .3s both}
+/* دایره‌های CMYK شناور و واکنش‌گرا به حرکت ماوس (متغیرهای --tx و --ty را main.js می‌گذارد) */
+@keyframes fl{to{transform:translateY(-10px) rotate(3deg)}}
+.reg{translate:var(--tx,0) var(--ty,0);animation:fl 7s ease-in-out 1.8s infinite alternate;transition:translate .25s ease-out}
+/* نوشته شبح‌مانند CMYK پشت دایره‌ها */
+.hg{position:relative}.hg::before{content:"CMYK";position:absolute;inset-inline:0;bottom:-.15em;z-index:-1;direction:ltr;text-align:center;font:clamp(90px,22vw,250px)/1 Lalezar,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(35,31,32,.10);pointer-events:none}
+/* نوار متحرک خدمات (مثل نوار رنگ ماشین چاپ) */
+.ticker{overflow:hidden;background:var(--k);color:#fff;padding:12px 0;transform:rotate(-1deg);width:calc(100% + 20px);margin:10px -10px 14px}
+.tk{display:flex;align-items:center;gap:22px;width:max-content;font:22px Lalezar,sans-serif;animation:tk 40s linear infinite}
+.tk i{width:14px;height:14px;border-radius:50%;flex:none}.d0{background:var(--c)}.d1{background:var(--m)}.d2{background:var(--y)}.d3{background:#fff}
+@keyframes tk{to{transform:translateX(50%)}}
+/* معادله چهار رنگ */
+.eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;direction:ltr}
+.eq i{width:clamp(38px,10vw,72px);aspect-ratio:1;border-radius:50%;border:2px solid var(--k)}.eq b{font:clamp(22px,5vw,38px) Lalezar,sans-serif}
+.eq .c{background:var(--c)}.eq .m{background:var(--m)}.eq .y{background:var(--y)}.eq .k{background:var(--k)}
+.eq .all{background:conic-gradient(var(--c),var(--m),var(--y),var(--k),var(--c));box-shadow:5px 5px 0 var(--m)}
+/* افکت‌های هاور: پر شدن دکمه با زرد و نوار CMYK زیر کارت نمونه‌کار */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--y);transform:translateY(101%);transition:transform .25s;z-index:-1}
+.btn:hover::before{transform:none}.btn:hover,.btn.main:hover{color:var(--k)}
+.work{position:relative}.work::after{content:"";position:absolute;right:0;bottom:0;height:5px;width:0;background:linear-gradient(90deg,var(--c) 25%,var(--m) 0 50%,var(--y) 0 75%,var(--k) 0);transition:width .35s}
+.work:hover::after,.work:focus-visible::after{width:100%}
+/* ظاهر شدن آرام المان‌ها هنگام اسکرول (فقط وقتی جاوااسکریپت فعال باشد) */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+
+/* ===== نسخه ۴: صحنه سه‌بعدی، ویترین و دکمه صدا ===== */
+/* بوم WebGL پشت محتوا؛ تا وقتی صحنه آماده نشود نامرئی است و سایت همان نسخه سبک می‌ماند */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1s}#gl.on{opacity:1}
+html.gl-on .reg{visibility:hidden}                         /* وقتی سه‌بعدی فعال است دایره‌های CSS مخفی می‌شوند */
+@media (max-width:760px){#gl.on{opacity:.55}}
+/* تیتر طیفی: رنگ‌ها با اسکرول می‌چرخند (متغیر --hue را GSAP تغییر می‌دهد) */
+.spec{background:linear-gradient(90deg,hsl(var(--hue,330) 95% 55%),hsl(calc(var(--hue,330) + 70) 95% 52%),hsl(calc(var(--hue,330) + 140) 95% 48%),hsl(calc(var(--hue,330) + 210) 95% 55%));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ویترین: هر کار یک پنل بزرگ؛ حرکت و چرخش سه‌بعدی با اسکرول */
+.shot{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;min-height:70vh;padding:30px 0}.shot.alt .stage{order:2}
+.stage{perspective:1000px}.frame{display:block;width:100%;max-height:60vh;object-fit:contain;background:#fff;border:3px solid var(--k);border-radius:4px;box-shadow:12px 12px 0 var(--m);transform-style:preserve-3d;will-change:transform}
+.shot.alt .frame{box-shadow:12px 12px 0 var(--c)}.cp h3{font-size:clamp(26px,4vw,38px)}.cp p{color:var(--mute)}
+/* دکمه صدا */
+.snd{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;font:600 13px Vazirmatn,Tahoma,sans-serif;padding:7px 14px;border:2px solid var(--k);border-radius:4px;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--y);cursor:pointer}
+.snd[aria-pressed="true"]{background:var(--y)}
+@media (max-width:860px){.shot{grid-template-columns:1fr;min-height:0}.shot.alt .stage{order:0}.snd{bottom:calc(64px + env(safe-area-inset-bottom))}}

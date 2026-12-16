@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /php/
+Sitemap: https://example.ir/sitemap.xml

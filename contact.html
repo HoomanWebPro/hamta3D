@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><!-- زبان فارسی و راست‌به‌چپ: برای سئو و نمایش درست -->
+<head>
+<meta charset="utf-8"><!-- کدگذاری یونیکد -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- ریسپانسیو -->
+<title>تماس و درخواست قیمت | همتا</title><!-- عنوان یکتای هر صفحه (مهم برای سئو) -->
+<meta name="description" content="درخواست قیمت طراحی لوگو، بنر، کارت ویزیت، لیتوگرافی و صحافی کتاب. تماس تلفنی، واتس‌اپ یا فرم آنلاین."><!-- توضیح نتایج گوگل: حدود ۱۵۰ کاراکتر -->
+<link rel="canonical" href="https://example.ir/contact.html"><!-- آدرس اصلی صفحه؛ دامنه را بعداً عوض کنید -->
+<meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><!-- پیش‌نمایش در شبکه‌های اجتماعی -->
+<meta property="og:title" content="تماس و درخواست قیمت | همتا"><meta property="og:description" content="درخواست قیمت طراحی لوگو، بنر، کارت ویزیت، لیتوگرافی و صحافی کتاب. تماس تلفنی، واتس‌اپ یا فرم آنلاین."><meta property="og:url" content="https://example.ir/contact.html">
+<meta name="theme-color" content="#231f20">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/favicon.png"><!-- آیکون تب مرورگر -->
+<meta property="og:image" content="https://example.ir/assets/img/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><!-- تصویر پیش‌نمایش اشتراک‌گذاری -->
+<link rel="preload" href="assets/fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin><!-- بارگذاری سریع فونت تیتر -->
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/analytics.js" defer></script><!-- گوگل ادز و رویدادها: فقط شناسه را در همین فایل عوض کنید -->
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/sound.js" defer></script><!-- صداهای نرم رابط؛ پیش‌فرض خاموش -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"همتا","url":"https://example.ir/","telephone":"+989120000000","description":"طراحی لوگو، بنر، پلاکارد، کارت ویزیت، لیتوگرافی و صحافی و مرمت کتاب","logo":"https://example.ir/assets/img/logo-hamta.webp","image":"https://example.ir/assets/img/og-image.jpg","founder":{"@type":"Person","name":"کژال عزیزی"},"areaServed":"IR","priceRange":"$$"}</script><!-- داده ساختاریافته برای گوگل -->
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a><!-- دسترسی‌پذیری -->
+<header class="top"><div class="wrap bar">
+<a class="logo" href="index.html" aria-label="همتا - خانه"><img class="mark" src="assets/img/logo-hamta.webp" width="353" height="360" alt="" fetchpriority="high"><span>همتا</span></a><!-- لوگوی اصلی: فایل assets/img/logo-hamta.webp -->
+<button class="burger" aria-expanded="false" aria-controls="menu" aria-label="باز و بسته کردن منو"><span></span><span></span><span></span></button><!-- منوی همبرگری (فقط موبایل) -->
+<nav id="menu" aria-label="منوی اصلی"><ul><li><a href="index.html">خانه</a></li><li><a href="portfolio.html">نمونه‌کارها</a></li><li><a href="services.html">خدمات</a></li><li><a href="about.html">درباره من</a></li><li><a href="contact.html" aria-current="page">تماس</a></li></ul><a class="btn main" href="contact.html" data-track="quote_click">درخواست قیمت</a></nav>
+</div></header>
+<main id="main">
+
+<section><div class="wrap two"><div><h1 class="h1s">درخواست قیمت</h1><p class="sub">نوع کار را بنویسید تا در اولین فرصت پاسخ بدهم.</p>
+<p>تلفن: <a href="tel:+989120000000" data-track="phone_click">۰۹۱۲-۰۰۰-۰۰۰۰</a><br>واتس‌اپ و تلگرام: ۰۹۱۲-۰۰۰-۰۰۰۰<br>آدرس: شهر، خیابان، پلاک (نمونه)<br>ساعت کار: شنبه تا پنجشنبه، ۹ تا ۱۸</p>
+<div class="ph map" role="img" aria-label="جای نقشه">جای نقشه</div></div>
+<form id="qf" action="php/contact.php" method="post" novalidate><!-- ارسال با PHP؛ بدون جاوااسکریپت هم کار می‌کند -->
+<label class="field">نام<input name="name" autocomplete="name" required></label>
+<label class="field">شماره تماس<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+<label class="field">نوع کار<select name="service" id="service"><option value="logo-design">طراحی لوگو</option><option value="banner">بنر و پلاکارد</option><option value="cards">کارت ویزیت و تبلیغات</option><option value="litho">لیتوگرافی</option><option value="binding">صحافی و مرمت کتاب</option></select></label>
+<label class="field">توضیحات<textarea name="msg" rows="4"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><!-- تله ضد اسپم: نباید پر شود -->
+<button class="btn main" type="submit">ارسال درخواست</button><div class="msg" id="msg" role="status"></div></form></div></section></main>
+<footer><div class="wrap foot">
+<div><img class="mark" src="assets/img/logo-hamta.webp" width="353" height="360" alt="لوگوی همتا" loading="lazy"><strong class="fl">همتا</strong><p>طراحی گرافیک، لیتوگرافی و صحافی کتاب. فایل شما آماده چاپ تحویل داده می‌شود.</p></div>
+<div><p>تلفن: <a href="tel:+989120000000" data-track="phone_click">۰۹۱۲-۰۰۰-۰۰۰۰</a><br>واتس‌اپ: <a href="https://wa.me/989120000000" data-track="whatsapp_click" rel="noopener">پیام مستقیم</a><br>اینستاگرام: <a href="https://instagram.com/" rel="noopener nofollow">@your_page</a></p></div>
+<div class="enamad" role="img" aria-label="جای نماد اعتماد الکترونیکی">جای نماد اعتماد الکترونیکی<br><small>(بعد از آپلود سایت اضافه می‌شود)</small></div><!-- کد اینماد را همین‌جا بگذارید -->
+</div><p class="copy">© همتا، همه حقوق محفوظ است.</p></footer>
+<div class="fab"><a href="tel:+989120000000" data-track="phone_click">تماس</a><a href="https://wa.me/989120000000" data-track="whatsapp_click" rel="noopener">واتس‌اپ</a></div><!-- نوار تماس سریع موبایل -->
+<dialog id="dlg"><img id="di" alt="" hidden><h3 id="dt"></h3><p id="dd"></p><button class="btn main" id="dc" type="button">بستن</button></dialog><!-- پنجره نمایش جزئیات کار -->
+</body></html>
