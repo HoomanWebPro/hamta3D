@@ -12,6 +12,8 @@
     .then(function () {
       gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
       gsap.to(document.documentElement, { '--hue': 360, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true } }); // چرخش رنگ طیفی تیترها
+      var gl0 = document.getElementById('gl');                              // صفحه اصلی: صحنه سه‌بعدی بعد از عبور از بخش اول نمایان می‌شود تا دایره‌های CMYK همیشه دیده شوند
+      if (gl0 && gl0.dataset.scene === 'index' && document.querySelector('.hero')) ScrollTrigger.create({ trigger: '.hero', start: 'bottom 60%', end: 'max', toggleClass: { targets: document.documentElement, className: 'past-hero' } });
       gsap.utils.toArray('.shot').forEach(function (p) {                    // ویترین: تصاویر بزرگ سه‌بعدی وابسته به اسکرول
         var f = p.querySelector('.frame'), c = p.querySelector('.cp');
         gsap.fromTo(f, { rotateY: -28, rotateX: 10, scale: .8, opacity: .25 }, { rotateY: 0, rotateX: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 85%', end: 'center 55%', scrub: .6 } });
@@ -78,7 +80,8 @@
     addEventListener('resize', function () { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight, false); });
     var first = true;
     gsap.ticker.add(function () {
-      if (document.hidden) return; var t = performance.now() / 1000;
+      if (document.hidden) return; if (sceneName === 'index' && !first && !document.documentElement.classList.contains('past-hero')) return;   // تا وقتی دیده نمی‌شود رندر نکن (صرفه‌جویی)
+      var t = performance.now() / 1000;
       g.position.z = cam.position.z - 9; g.position.x = cam.position.x; g.position.y = cam.position.y;      // گروه اصلی همراه دوربین
       knot.rotation.set(t * .3, t * .4, 0);
       orbs.forEach(function (o, i) { var a = t * .6 + i * Math.PI / 2; o.position.set(knot.position.x + Math.cos(a) * 2.2 * k, knot.position.y + Math.sin(a) * 1.3 * k, Math.sin(a) * 1.4); });

@@ -195,7 +195,6 @@ nav.open{transform:none;opacity:1;visibility:visible;pointer-events:auto}
 /* ===== نسخه ۴: صحنه سه‌بعدی، ویترین و دکمه صدا ===== */
 /* بوم WebGL پشت محتوا؛ تا وقتی صحنه آماده نشود نامرئی است و سایت همان نسخه سبک می‌ماند */
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1s}#gl.on{opacity:1}
-html.gl-on .reg{visibility:hidden}                         /* وقتی سه‌بعدی فعال است دایره‌های CSS مخفی می‌شوند */
 @media (max-width:760px){#gl.on{opacity:.55}}
 /* تیتر طیفی: رنگ‌ها با اسکرول می‌چرخند (متغیر --hue را GSAP تغییر می‌دهد) */
 .spec{background:linear-gradient(90deg,hsl(var(--hue,330) 95% 55%),hsl(calc(var(--hue,330) + 70) 95% 52%),hsl(calc(var(--hue,330) + 140) 95% 48%),hsl(calc(var(--hue,330) + 210) 95% 55%));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -211,3 +210,11 @@ html.gl-on .reg{visibility:hidden}                         /* وقتی سه‌ب
 /* ===== نسخه ۵: صحنه سه‌بعدی در همه صفحات؛ در صفحه‌های داخلی ملایم‌تر تا متن خوانا بماند ===== */
 #gl:not([data-scene="index"]).on{opacity:.5}
 @media (max-width:760px){#gl:not([data-scene="index"]).on{opacity:.35}}
+
+/* ===== نسخه ۶: دایره‌های CMYK ثابت در بخش اول؛ لوگوی بزرگ‌تر ===== */
+/* صحنه سه‌بعدی صفحه اصلی در بخش اول نامرئی است و بعد از عبور از آن ظاهر می‌شود */
+#gl[data-scene="index"].on{opacity:0}html.past-hero #gl[data-scene="index"].on{opacity:1}
+@media (max-width:760px){html.past-hero #gl[data-scene="index"].on{opacity:.55}}
+/* لوگوی بزرگ‌تر در هدر و فوتر تا نوشته داخل لوگو خواناتر باشد */
+.logo .mark{height:60px}.bar{min-height:72px}.foot .mark{height:120px}
+@media (max-width:860px){.logo .mark{height:52px}.bar{min-height:64px}.foot .mark{height:104px}}
