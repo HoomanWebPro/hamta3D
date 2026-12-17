@@ -218,3 +218,35 @@ nav.open{transform:none;opacity:1;visibility:visible;pointer-events:auto}
 /* لوگوی بزرگ‌تر در هدر و فوتر تا نوشته داخل لوگو خواناتر باشد */
 .logo .mark{height:60px}.bar{min-height:72px}.foot .mark{height:120px}
 @media (max-width:860px){.logo .mark{height:52px}.bar{min-height:64px}.foot .mark{height:104px}}
+
+/* ===== نسخه ۷: جلوه‌های مدرن (همه سبک و فقط CSS/transform) ===== */
+::selection{background:var(--m);color:#fff}html{scrollbar-color:var(--m) var(--paper)}
+/* انتقال نرم بین صفحه‌ها (مرورگرهای جدید؛ در بقیه نادیده گرفته می‌شود) */
+@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+/* بافت کاغذ: نویز بسیار ملایم ثابت، شبیه کاغذ چاپ */
+body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+/* هدر شیشه‌ای فقط روی دسکتاپ (روی موبایل منوی تمام‌صفحه را خراب می‌کند) */
+@media (min-width:861px){.top{background:color-mix(in srgb,var(--paper) 78%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--m),var(--y));transform-origin:100% 50%;transform:scaleX(0);pointer-events:none}
+/* تیتر کلمه‌به‌کلمه */
+.hero h1.split{animation:none}.wd{display:inline-block;animation:wd .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes wd{from{opacity:0;transform:translateY(24px);filter:blur(6px)}}
+/* نشانگر حلقه‌ای */
+.cur{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--k);border-radius:50%;pointer-events:none;z-index:90;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s,opacity .3s,border-color .2s}
+.cur::after{content:"";position:absolute;top:50%;left:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--m)}
+.cur.on{opacity:1}.cur.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(236,0,140,.14);border-color:var(--m)}
+/* نورافکن و تیلت سه‌بعدی کارت‌ها و دکمه مغناطیسی */
+.svc,.work,blockquote{background-image:radial-gradient(230px circle at var(--mx,-50%) var(--my,-50%),rgba(236,0,140,.14),transparent 65%)}
+.svc:hover,.work:hover{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(-2px,-2px)}
+.btn{translate:var(--bx,0) var(--by,0)}
+/* شماره بخش بالای تیترها (سبک مجله) */
+main{counter-reset:sec}
+section>.wrap>h2::before{counter-increment:sec;content:"۰" counter(sec,persian);display:block;font:600 13px Vazirmatn,sans-serif;letter-spacing:.12em;color:var(--m);margin-bottom:2px}
+/* شماره بزرگ توخالی روی کارت خدمات */
+.svcs{counter-reset:c}.svc{position:relative;counter-increment:c;overflow:hidden}
+.svc::before{content:counter(c,persian);position:absolute;left:10px;top:-6px;font:64px/1 Lalezar,sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--sc,var(--c));opacity:.55;pointer-events:none}
+/* نوار افتخارات */
+.stats-s{padding:36px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.stats div{background:var(--card);border:2px solid var(--k);border-radius:4px;padding:16px 18px;box-shadow:5px 5px 0 var(--c)}
+.stats div:nth-child(2){box-shadow:5px 5px 0 var(--m)}.stats div:nth-child(3){box-shadow:5px 5px 0 var(--y)}.stats div:nth-child(4){box-shadow:5px 5px 0 var(--k)}
+.stats b{display:block;font:clamp(32px,6vw,48px)/1.15 Lalezar,sans-serif;font-weight:400}.stats span{color:var(--mute);font-size:14px}
