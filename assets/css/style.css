@@ -222,7 +222,6 @@ nav.open{transform:none;opacity:1;visibility:visible;pointer-events:auto}
 /* ===== نسخه ۷: جلوه‌های مدرن (همه سبک و فقط CSS/transform) ===== */
 ::selection{background:var(--m);color:#fff}html{scrollbar-color:var(--m) var(--paper)}
 /* انتقال نرم بین صفحه‌ها (مرورگرهای جدید؛ در بقیه نادیده گرفته می‌شود) */
-@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 /* بافت کاغذ: نویز بسیار ملایم ثابت، شبیه کاغذ چاپ */
 body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 /* هدر شیشه‌ای فقط روی دسکتاپ (روی موبایل منوی تمام‌صفحه را خراب می‌کند) */
@@ -250,3 +249,19 @@ section>.wrap>h2::before{counter-increment:sec;content:"۰" counter(sec,persian)
 .stats div{background:var(--card);border:2px solid var(--k);border-radius:4px;padding:16px 18px;box-shadow:5px 5px 0 var(--c)}
 .stats div:nth-child(2){box-shadow:5px 5px 0 var(--m)}.stats div:nth-child(3){box-shadow:5px 5px 0 var(--y)}.stats div:nth-child(4){box-shadow:5px 5px 0 var(--k)}
 .stats b{display:block;font:clamp(32px,6vw,48px)/1.15 Lalezar,sans-serif;font-weight:400}.stats span{color:var(--mute);font-size:14px}
+
+/* ===== نسخه ۸: انتقال تونل زمان بین صفحه‌ها ===== */
+.tun{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;background:var(--k)}
+.tun.go{visibility:visible;pointer-events:auto;animation:tin .35s ease-out forwards}.tun.show{visibility:visible;opacity:1}
+.tun.out{visibility:visible;animation:tout .75s cubic-bezier(.5,0,.7,.4) forwards}
+@keyframes tin{to{opacity:1}}@keyframes tout{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+/* چرخش مخروطی رنگ‌های چاپ پشت حلقه‌ها */
+.tun b{position:absolute;inset:-50%;background:conic-gradient(var(--c),var(--m),var(--y),var(--k),var(--c));opacity:.4;animation:tsp 1.6s linear infinite}@keyframes tsp{to{transform:rotate(360deg)}}
+/* حلقه‌هایی که از مرکز به سمت بیننده پرواز می‌کنند */
+.tun i{position:absolute;left:50%;top:50%;width:22vmin;height:22vmin;margin:-11vmin 0 0 -11vmin;border:3.2vmin solid var(--c);border-radius:50%;opacity:0;transform:scale(.05);animation:tz 1.05s cubic-bezier(.45,0,.9,.55) calc(var(--i) * -.15s) infinite}
+.tun i:nth-child(3n+3){border-color:var(--m)}.tun i:nth-child(3n+4){border-color:var(--y)}.tun i:nth-child(5){border-color:#fff}
+@keyframes tz{0%{transform:scale(.05);opacity:0}15%{opacity:1}100%{transform:scale(9);opacity:0}}
+/* هافتون ملایم با محو شدن در مرکز */
+.tun::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.28) 1.5px,transparent 2px) 0 0/14px 14px;-webkit-mask-image:radial-gradient(circle,transparent 12%,#000 85%);mask-image:radial-gradient(circle,transparent 12%,#000 85%)}
+/* پوشش آنی تا قبل از ساخته شدن تونل در صفحه مقصد؛ اگر جاوااسکریپت اجرا نشد بعد از ۲٫۵ ثانیه خودکار برداشته می‌شود */
+html.tin::after{content:"";position:fixed;inset:0;z-index:99;background:var(--k);animation:tinfs .3s 2.5s forwards}@keyframes tinfs{to{opacity:0;visibility:hidden}}
