@@ -265,3 +265,6 @@ section>.wrap>h2::before{counter-increment:sec;content:"۰" counter(sec,persian)
 .tun::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.28) 1.5px,transparent 2px) 0 0/14px 14px;-webkit-mask-image:radial-gradient(circle,transparent 12%,#000 85%);mask-image:radial-gradient(circle,transparent 12%,#000 85%)}
 /* پوشش آنی تا قبل از ساخته شدن تونل در صفحه مقصد؛ اگر جاوااسکریپت اجرا نشد بعد از ۲٫۵ ثانیه خودکار برداشته می‌شود */
 html.tin::after{content:"";position:fixed;inset:0;z-index:99;background:var(--k);animation:tinfs .3s 2.5s forwards}@keyframes tinfs{to{opacity:0;visibility:hidden}}
+
+/* ===== نسخه ۹: خط خدمات زیر تیتر صفحه اصلی ===== */
+.pillars{margin:6px 0 0;font:clamp(18px,3vw,24px) Lalezar,Vazirmatn,sans-serif;color:var(--ink)}.pillars b{color:var(--m);padding:0 6px;font-weight:400}
